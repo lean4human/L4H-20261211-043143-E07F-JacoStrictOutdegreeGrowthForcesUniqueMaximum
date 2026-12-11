@@ -9,5 +9,37 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-043143-E07F-JacoStrictOutdegreeGrowthForcesUniqueMaximum",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $i$, let $b_i$ be the outdegree of $v_i$ in the infinite Jaco digraph $J_\\infty(1)$. Prove that for every integer $n\\ge 2$, if $b_{n-1}<b_n<b_{n+1}$, then the Jaconian set of $J_n(1)$ is exactly $\\{v_{b_n}\\}$.",
+          "title": "Strict outdegree growth and the unique Jaconian vertex",
+          "value": "The outdegrees at three consecutive labels in the infinite digraph give a sufficient condition for a unique maximum-degree vertex in a finite truncation and determine its label."
+        },
+        "zh": {
+          "statement": "对每个正整数 $i$，设 $b_i$ 为顶点 $v_i$ 在无限 Jaco 有向图 $J_\\infty(1)$ 中的出度。证明对每个整数 $n\\ge 2$，若 $b_{n-1}<b_n<b_{n+1}$，则 $J_n(1)$ 的 Jaconian 顶点集恰为 $\\{v_{b_n}\\}$。",
+          "title": "由出度严格递增判定唯一的 Jaconian 顶点",
+          "value": "无限有向图中三个连续标号的出度给出了有限截断具有唯一最大度数顶点的充分条件，并确定了该顶点的标号。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Johan Kok",
+          "Paul Fisher",
+          "Bettina Wilkens",
+          "Mokhwetha Mabula",
+          "Vivian Mukungunugwa"
+        ],
+        "locator": "Conjectured Lemma Two point Two on printed page four, posed separately in the open-problem list on printed page eleven.",
+        "path": "README.md",
+        "prior_credit": "Trureturing formalized a proof of the implication. Its theorem identifying the recursive arc endpoints with the Beatty formula connects the proof to the source definition of the infinite outdegrees.",
+        "revision": "d5b717abfab34ee801627074a8bc9eb9fec3e41f",
+        "sha256": "c88e86c2b45d8d1e1bb4227539dac3e0c796976de26934476130ee8920a94ff6"
+      },
+      "state": "preparing",
+      "target_digest": "8e326f3ba5fda10bc4ee370afe7efb59a89d42103b81ffe06c87e71e7173e0f3"
+    }
+  }
 }
