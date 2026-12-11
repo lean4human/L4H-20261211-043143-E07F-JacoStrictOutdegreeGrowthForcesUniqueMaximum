@@ -24,6 +24,30 @@
           "value": "无限有向图中三个连续标号的出度给出了有限截断具有唯一最大度数顶点的充分条件，并确定了该顶点的标号。"
         }
       },
+      "review": {
+        "boundary_cases": "The three-label comparison begins at order two. At order one the left label is undefined in the source and the two initial infinite outdegrees are equal. At order two the equality of those outdegrees makes the left strict comparison false.",
+        "correspondence": {
+          "conclusion": "The complete set of maximum-degree vertices at the chosen finite order consists of the one vertex whose label is the central infinite outdegree.",
+          "correspondence": "The array stores the precise right endpoints, orientation erasure preserves total degrees, and the set of maximizing vertices is mapped injectively to natural number labels.",
+          "definitions": "Definitions One point One through One point Three, Definition One point Seven and the opening of the Fisher Algorithm specify the forward arcs, the induced finite graph and its total-degree maximizers.",
+          "hypotheses": "The order is at least two so all three consecutive labels in the strict comparison are positive. The degrees being compared are outdegrees in the infinite graph.",
+          "reviewer": "site-review-c50n1zMyLbtk8BIKsA6b4VfZaq2tdLjpivp6EDsaJVk",
+          "scope": "The registered direction starts with the two strict inequalities and derives the stated singleton at the same order. The addition law is the separate third open problem.",
+          "source_statement": "The 2014 preprint states Conjectured Lemma Two point Two on printed page four and independently requests its proof as the second item on printed page eleven."
+        },
+        "dependencies": "The frozen proposition uses Mathlib finite graphs and finite sets with the recursive endpoint table. The proof candidate derives correspondence with the fixed endpoint, graph and maximum-label definitions in Trureturing.",
+        "domains": "The infinite graph uses all positive natural labels. The finite graph uses exactly the labels from one through the selected natural order. Indegrees and outdegrees are natural counts.",
+        "evidence": {
+          "audit_sha256": "448796dda175c6dea88321da5a5812f05ae99b9943a1e7e9dfe04f19da43180f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9dd397f5251ad038966865a60bd7c197deb227d1ac953887fbafdc052c9109db"
+        },
+        "nonvacuity": "At order three the infinite outdegrees at labels two through four are one, two and three. The finite graph is a three-vertex path and its sole degree maximizer has label two.",
+        "preparer": "site-publication-d5b717abfab34ee801627074a8bc9eb9fec3e41f",
+        "reviewer": "site-review-c50n1zMyLbtk8BIKsA6b4VfZaq2tdLjpivp6EDsaJVk",
+        "source_sha256": "c88e86c2b45d8d1e1bb4227539dac3e0c796976de26934476130ee8920a94ff6",
+        "target_digest": "8e326f3ba5fda10bc4ee370afe7efb59a89d42103b81ffe06c87e71e7173e0f3"
+      },
       "source": {
         "authors": [
           "Johan Kok",
@@ -38,7 +62,7 @@
         "revision": "d5b717abfab34ee801627074a8bc9eb9fec3e41f",
         "sha256": "c88e86c2b45d8d1e1bb4227539dac3e0c796976de26934476130ee8920a94ff6"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8e326f3ba5fda10bc4ee370afe7efb59a89d42103b81ffe06c87e71e7173e0f3"
     }
   }
