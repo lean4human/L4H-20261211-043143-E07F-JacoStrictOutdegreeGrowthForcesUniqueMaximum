@@ -1,0 +1,103 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The vertices of $J_\\infty(1)$ are $v_1,v_2,\\ldots$. For positive integers $i<j$, the arc $v_i\\to v_j$ exists exactly when $j\\le 2i-d^-(v_i)$, where $d^-(v_i)$ is the indegree in the infinite digraph. These are all the arcs.",
+      "id": "infinite-forward-arcs",
+      "lean_fragment": "def KokFiniteJaco.extendEndpoints (table : Array ℕ) (n : ℕ) : Array ℕ :=\n  let indegree := ((Finset.range n).filter fun i => 1 ≤ i ∧ n ≤ table[i]!).card\n  table.push (2 * n - indegree)\n\n/-- Entry zero is a placeholder. The other entries are the arc endpoints. -/\ndef KokFiniteJaco.endpointTable : ℕ → Array ℕ\n  | 0 => (Array.empty : Array ℕ).push 0\n  | n + 1 => KokFiniteJaco.extendEndpoints (KokFiniteJaco.endpointTable n) (n + 1)\n\ndef KokFiniteJaco.jacoRight (n : ℕ) : ℕ :=\n  (KokFiniteJaco.endpointTable n).back!\n\n/-- Adjacency after forgetting the orientation of the forward arcs. -/\ndef KokFiniteJaco.Adj (i j : ℕ) : Prop :=\n  (i < j ∧ j ≤ KokFiniteJaco.jacoRight i) ∨\n    (j < i ∧ i ≤ KokFiniteJaco.jacoRight j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The digraph $J_n(1)$ is induced on $v_1,\\ldots,v_n$.",
+      "id": "finite-induced-graph",
+      "lean_fragment": "abbrev KokFiniteJaco.Vertex (n : ℕ) := ↑(Finset.Icc 1 n)\n\ndef KokFiniteJaco.jaco (n : ℕ) : SimpleGraph (KokFiniteJaco.Vertex n) where\n  Adj a b := KokFiniteJaco.Adj a.1 b.1\n  symm := ⟨fun _ _ h => h.elim Or.inr Or.inl⟩\n  loopless := ⟨fun _ h => h.elim (fun h => Nat.lt_irrefl _ h.1) (fun h => Nat.lt_irrefl _ h.1)⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its Jaconian set consists of all vertices whose total degree in $J_n(1)$ attains the maximum. The total degree is the sum of the indegree and outdegree in that finite digraph.",
+      "id": "maximum-total-degree-labels",
+      "lean_fragment": "noncomputable def KokFiniteJaco.jaconian (n : ℕ) : Finset ℕ :=\n  (Finset.univ.filter fun v : KokFiniteJaco.Vertex n =>\n    (KokFiniteJaco.jaco n).degree v = (KokFiniteJaco.jaco n).maxDegree).map\n    (Function.Embedding.subtype _)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $i$, let $b_i$ be the outdegree of $v_i$ in the infinite Jaco digraph $J_\\infty(1)$.",
+      "id": "infinite-outdegree",
+      "lean_fragment": "def KokFiniteJaco.outdegree (i : ℕ) : ℕ := KokFiniteJaco.jacoRight i - i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every integer $n\\ge 2$, if $b_{n-1}<b_n<b_{n+1}$, then the Jaconian set of $J_n(1)$ is exactly $\\{v_{b_n}\\}$.",
+      "id": "strict-growth-implication",
+      "lean_fragment": "∀ n : ℕ, 2 ≤ n →\n    KokFiniteJaco.outdegree (n - 1) < KokFiniteJaco.outdegree n →\n    KokFiniteJaco.outdegree n < KokFiniteJaco.outdegree (n + 1) →\n    KokFiniteJaco.jaconian n = {KokFiniteJaco.outdegree n}",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d5b717abfab34ee801627074a8bc9eb9fec3e41f",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement defines the infinite arc endpoints by recursion, restricts the graph to the first vertices of the chosen order, and states equality of the full maximum-degree label set with the singleton indexed by the central infinite outdegree.",
+      "credit": "Johan Kok, Paul Fisher, Bettina Wilkens, Mokhwetha Mabula, and Vivian Mukungunugwa posed this conjecture in 2014. Trureturing supplies a formal proof of the implication and establishes that the Beatty outdegrees in that proof equal those from the paper’s arc rule.",
+      "motivation": "The Fisher Algorithm tracks infinite outdegrees alongside the vertices attaining maximum degree at each finite order. The authors ask whether two strict increases among the three consecutive outdegrees centered at an order force a unique Jaconian vertex and determine its label.",
+      "statement": "For each positive integer $i$, let $b_i$ be the outdegree of $v_i$ in the infinite Jaco digraph $J_\\infty(1)$. Prove that for every integer $n\\ge 2$, if $b_{n-1}<b_n<b_{n+1}$, then the Jaconian set of $J_n(1)$ is exactly $\\{v_{b_n}\\}$.",
+      "title": "Strict outdegree growth and the unique Jaconian vertex"
+    },
+    "zh": {
+      "contribution": "Lean 通过递推定义无限图的弧端点，再取从一到给定图阶的顶点，断言达到最大总度数的全体顶点的标号集恰为以中间标号在无限图中的出度为元素的单元素集。",
+      "credit": "Johan Kok、Paul Fisher、Bettina Wilkens、Mokhwetha Mabula 和 Vivian Mukungunugwa 于二〇一四年提出这一猜想。Trureturing 给出了该蕴含的形式化证明，并证明其中的 Beatty 出度等于按原文弧规则定义的出度。",
+      "motivation": "Fisher 算法同时记录无限图的出度和每一阶有限图中达到最大度数的顶点。作者问，以图阶为中心的三个连续标号若出现两次严格出度增长，是否就能断定 Jaconian 顶点唯一并确定其标号。",
+      "statement": "对每个正整数 $i$，设 $b_i$ 为顶点 $v_i$ 在无限 Jaco 有向图 $J_\\infty(1)$ 中的出度。证明对每个整数 $n\\ge 2$，若 $b_{n-1}<b_n<b_{n+1}$，则 $J_n(1)$ 的 Jaconian 顶点集恰为 $\\{v_{b_n}\\}$。",
+      "title": "由出度严格递增判定唯一的 Jaconian 顶点"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-043143-E07F-JacoStrictOutdegreeGrowthForcesUniqueMaximum",
+  "review_scope": {
+    "boundary_cases": "The three-label comparison begins at order two. At order one the left label is undefined in the source and the two initial infinite outdegrees are equal. At order two the equality of those outdegrees makes the left strict comparison false.",
+    "correspondence": {
+      "conclusion": "The complete set of maximum-degree vertices at the chosen finite order consists of the one vertex whose label is the central infinite outdegree.",
+      "correspondence": "The array stores the precise right endpoints, orientation erasure preserves total degrees, and the set of maximizing vertices is mapped injectively to natural number labels.",
+      "definitions": "Definitions One point One through One point Three, Definition One point Seven and the opening of the Fisher Algorithm specify the forward arcs, the induced finite graph and its total-degree maximizers.",
+      "hypotheses": "The order is at least two so all three consecutive labels in the strict comparison are positive. The degrees being compared are outdegrees in the infinite graph.",
+      "reviewer": "site-review-c50n1zMyLbtk8BIKsA6b4VfZaq2tdLjpivp6EDsaJVk",
+      "scope": "The registered direction starts with the two strict inequalities and derives the stated singleton at the same order. The addition law is the separate third open problem.",
+      "source_statement": "The 2014 preprint states Conjectured Lemma Two point Two on printed page four and independently requests its proof as the second item on printed page eleven."
+    },
+    "dependencies": "The frozen proposition uses Mathlib finite graphs and finite sets with the recursive endpoint table. The proof candidate derives correspondence with the fixed endpoint, graph and maximum-label definitions in Trureturing.",
+    "domains": "The infinite graph uses all positive natural labels. The finite graph uses exactly the labels from one through the selected natural order. Indegrees and outdegrees are natural counts.",
+    "nonvacuity": "At order three the infinite outdegrees at labels two through four are one, two and three. The finite graph is a three-vertex path and its sole degree maximizer has label two.",
+    "preparer": "site-publication-d5b717abfab34ee801627074a8bc9eb9fec3e41f",
+    "reviewer": "site-review-c50n1zMyLbtk8BIKsA6b4VfZaq2tdLjpivp6EDsaJVk",
+    "source_sha256": "c88e86c2b45d8d1e1bb4227539dac3e0c796976de26934476130ee8920a94ff6",
+    "target_digest": "8e326f3ba5fda10bc4ee370afe7efb59a89d42103b81ffe06c87e71e7173e0f3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Johan Kok",
+      "Paul Fisher",
+      "Bettina Wilkens",
+      "Mokhwetha Mabula",
+      "Vivian Mukungunugwa"
+    ],
+    "locator": "Conjectured Lemma Two point Two on printed page four, posed separately in the open-problem list on printed page eleven.",
+    "path": "README.md",
+    "prior_credit": "Trureturing formalized a proof of the implication. Its theorem identifying the recursive arc endpoints with the Beatty formula connects the proof to the source definition of the infinite outdegrees.",
+    "revision": "d5b717abfab34ee801627074a8bc9eb9fec3e41f",
+    "sha256": "c88e86c2b45d8d1e1bb4227539dac3e0c796976de26934476130ee8920a94ff6"
+  },
+  "source_digest": "c88e86c2b45d8d1e1bb4227539dac3e0c796976de26934476130ee8920a94ff6",
+  "sources": {
+    "README.md": {
+      "sha256": "c88e86c2b45d8d1e1bb4227539dac3e0c796976de26934476130ee8920a94ff6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Append the right endpoint for the next positive label. -/\ndef KokFiniteJaco.extendEndpoints (table : Array ℕ) (n : ℕ) : Array ℕ :=\n  let indegree := ((Finset.range n).filter fun i => 1 ≤ i ∧ n ≤ table[i]!).card\n  table.push (2 * n - indegree)\n\n/-- Entry zero is a placeholder. The other entries are the arc endpoints. -/\ndef KokFiniteJaco.endpointTable : ℕ → Array ℕ\n  | 0 => (Array.empty : Array ℕ).push 0\n  | n + 1 => KokFiniteJaco.extendEndpoints (KokFiniteJaco.endpointTable n) (n + 1)\n\ndef KokFiniteJaco.jacoRight (n : ℕ) : ℕ :=\n  (KokFiniteJaco.endpointTable n).back!\n\n/-- Adjacency after forgetting the orientation of the forward arcs. -/\ndef KokFiniteJaco.Adj (i j : ℕ) : Prop :=\n  (i < j ∧ j ≤ KokFiniteJaco.jacoRight i) ∨\n    (j < i ∧ i ≤ KokFiniteJaco.jacoRight j)\n\nabbrev KokFiniteJaco.Vertex (n : ℕ) := ↑(Finset.Icc 1 n)\n\ndef KokFiniteJaco.jaco (n : ℕ) : SimpleGraph (KokFiniteJaco.Vertex n) where\n  Adj a b := KokFiniteJaco.Adj a.1 b.1\n  symm := ⟨fun _ _ h => h.elim Or.inr Or.inl⟩\n  loopless := ⟨fun _ h => h.elim (fun h => Nat.lt_irrefl _ h.1) (fun h => Nat.lt_irrefl _ h.1)⟩\n\ninstance KokFiniteJaco.decAdj (n : ℕ) : DecidableRel (KokFiniteJaco.jaco n).Adj := by\n  intro a b\n  simp only [KokFiniteJaco.jaco, KokFiniteJaco.Adj]\n  infer_instance\n\n/-- Count the forward arcs from the vertex in the infinite digraph. -/\ndef KokFiniteJaco.outdegree (i : ℕ) : ℕ := KokFiniteJaco.jacoRight i - i\n\n/-- Collect the labels of all vertices with maximum total degree. -/\nnoncomputable def KokFiniteJaco.jaconian (n : ℕ) : Finset ℕ :=\n  (Finset.univ.filter fun v : KokFiniteJaco.Vertex n =>\n    (KokFiniteJaco.jaco n).degree v = (KokFiniteJaco.jaco n).maxDegree).map\n    (Function.Embedding.subtype _)\n\n/-- The conjectured lemma of Kok, Fisher, Wilkens, Mabula and Mukungunugwa. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 2 ≤ n →\n    KokFiniteJaco.outdegree (n - 1) < KokFiniteJaco.outdegree n →\n    KokFiniteJaco.outdegree n < KokFiniteJaco.outdegree (n + 1) →\n    KokFiniteJaco.jaconian n = {KokFiniteJaco.outdegree n}\n",
+    "state": "preparing",
+    "target_digest": "8e326f3ba5fda10bc4ee370afe7efb59a89d42103b81ffe06c87e71e7173e0f3"
+  },
+  "target_id": "proposition"
+}

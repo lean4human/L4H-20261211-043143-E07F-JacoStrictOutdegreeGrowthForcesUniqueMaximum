@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero is a table placeholder and is discarded by the positive-label filter. Strict order eliminates both loops and an opposite arc for the same endpoint pair.",
+      "clause": "infinite-forward-arcs",
+      "conclusion": "The directed rule supplies one forward arc exactly when both inequalities hold. Lean adjacency forgets the direction of that single arc.",
+      "definitions": "The array pushes twice the current label less the count of earlier positive endpoints reaching that label. That count is the infinite indegree.",
+      "dependencies": "The recurrence uses only previously recorded array entries, since each predecessor lies below the current label.",
+      "hypotheses": "The comparison of the destination with the endpoint is weak and the comparison of the two labels is strict.",
+      "nonvacuity": "Label one has infinite indegree zero and right endpoint two, so its arc to label two is present.",
+      "quantifiers": "The rule ranges over positive labels and tests the direction from the smaller label to the larger label.",
+      "scope_and_credit": "The infinite arc rule is Definition One point One of the fixed preprint by the five original authors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first and last positive labels of the finite interval are present. Label zero and labels beyond the order are excluded.",
+      "clause": "finite-induced-graph",
+      "conclusion": "This gives the underlying simple graph of the finite induced digraph and thus the same neighbor counts as finite total degrees.",
+      "definitions": "The Lean carrier is the subtype of the inclusive finite interval. Its adjacency is the infinite endpoint rule evaluated on two labels in this subtype.",
+      "dependencies": "The finite graph depends on the endpoint rule and the positive interval. Each unordered pair can arise from only one forward arc.",
+      "hypotheses": "Induced truncation preserves each arc between two retained labels and drops each arc incident to a deleted label.",
+      "nonvacuity": "At order two the carrier consists of labels one and two, joined by the retained arc from the infinite construction.",
+      "quantifiers": "Each order uses every positive vertex label from one through that order, inclusive.",
+      "scope_and_credit": "Definition One point Two and the start of the Fisher Algorithm on page three fix this truncation in the original paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At order two the two joined vertices have the same degree, so both belong to the Jaconian set under this definition.",
+      "clause": "maximum-total-degree-labels",
+      "conclusion": "Lean maps the entire filter to the original vertex labels by the injective subtype embedding.",
+      "definitions": "A vertex is Jaconian exactly when its finite total degree attains the finite maximum. In the underlying graph, each incident arc is counted once.",
+      "dependencies": "The definition uses Mathlib degree and maximum degree for the finite carrier together with a decidable adjacency relation.",
+      "hypotheses": "No assumption of uniqueness enters the definition. The equality test retains all vertices whose degree attains the maximum.",
+      "nonvacuity": "At order three the path has degrees one, two and one. Filtering by the maximum retains only the central vertex.",
+      "quantifiers": "The finite-set filter runs over every vertex of the chosen order, and the label map acts on every maximizer.",
+      "scope_and_credit": "Definition One point Three gives the complete maximizing set. Definition One point Seven specifies which degrees are added.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The relevant infinite outdegrees at the first two positive labels both equal one. The order bound keeps the comparison away from label zero.",
+      "clause": "infinite-outdegree",
+      "conclusion": "The endpoint exceeds the label, so natural subtraction computes the full outgoing count in the infinite graph.",
+      "definitions": "All later labels through the right endpoint are out-neighbors, so their count is the right endpoint less the current label.",
+      "dependencies": "The endpoint computation in the frozen target uses the infinite graph rule. It is independent of which finite order is being tested.",
+      "hypotheses": "Earlier incoming arcs can only originate at positive labels below the current one. Their number is at most the current label less one.",
+      "nonvacuity": "The graph has a single forward arc from label one and a single forward arc from label two, so both initial values are realized.",
+      "quantifiers": "The outdegree notation is set for each positive vertex label of the infinite graph, including labels beyond a chosen finite order.",
+      "scope_and_credit": "Column three of the Fisher Algorithm and the row notation on page four identify the paper’s outdegree with this infinite quantity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The order bound reflects the source’s positive labels. At order one the two initial outdegrees agree, and at order two the left comparison fails.",
+      "clause": "strict-growth-implication",
+      "conclusion": "The target asserts equality with the singleton of the central value. This supplies both uniqueness and the exact label of the maximizing vertex.",
+      "definitions": "The notation for the middle infinite outdegree equals the label denoted by ell in the paper. The output is the finite set of maximizing labels.",
+      "dependencies": "The statement depends on the infinite outdegree and the finite Jaconian set. The cited fixed theorem uses matching definitions via the endpoint and graph identities.",
+      "hypotheses": "The predecessor outdegree is strictly less than the central value, and that value is strictly less than the successor outdegree.",
+      "nonvacuity": "At order three the pair of inequalities holds and the finite degrees are one, two and one. Thus the implication has an order where its premise holds.",
+      "quantifiers": "Every natural order at least two is included, making its predecessor, itself and its successor positive labels as in the source.",
+      "scope_and_credit": "Conjectured Lemma Two point Two, explicitly posed again on page eleven, is the implication from strict growth to a singleton and belongs to the five paper authors.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9dd397f5251ad038966865a60bd7c197deb227d1ac953887fbafdc052c9109db",
+  "repository": "lean4human/L4H-20261211-043143-E07F-JacoStrictOutdegreeGrowthForcesUniqueMaximum",
+  "reviewer_operation": "site-review-c50n1zMyLbtk8BIKsA6b4VfZaq2tdLjpivp6EDsaJVk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Printed pages two through four define the infinite arcs, finite truncation, total degree and infinite outdegrees used in the conjecture. Printed page four gives the whole one-way implication, including both strict comparisons and the named singleton. The second open problem on page eleven expressly asks to prove this lemma. The frozen English statement and both submitted languages preserve these conditions, and the five clause pairs anchor every definition and the full implication in the frozen manuscript and Lean target.",
+  "source_digest": "c88e86c2b45d8d1e1bb4227539dac3e0c796976de26934476130ee8920a94ff6",
+  "target_id": "proposition"
+}
